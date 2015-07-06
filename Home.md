@@ -43,4 +43,15 @@ Reusing URLs prefixes would of course add additional lookups, which might dimini
 2. Maybe we actually don't loose speed. Compressing URLs could allow more chunks of the database fitting inside the RAM instead of disk.
 3. Maybe we don't access URLs that often. It think URLs are only used when serving new requests, everything else: the schedule, the links, the PageRank/HITS algorithm work with either hashes or indexes.
 
+# Debugging C library from python
 
+When debugging the C code from python it is useful to compile without
+optimizations by specifying:
+
+    CFLAGS=-O0 python setup.py develop
+
+Then to debug:
+
+    gdb python
+    (gdb) b some_function
+    (gdb) r path_to_scrapy crawl example

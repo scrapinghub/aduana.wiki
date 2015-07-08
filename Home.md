@@ -55,3 +55,14 @@ Then to debug:
     gdb python
     (gdb) b some_function
     (gdb) r path_to_scrapy crawl example
+
+# Frequency specification
+
+Specify frequency for each page using a table with two columns. The first is a regex for the URL and the second one is the desired recrawl interval. For example:
+
+    https://www.reddit\.com/.*      600.0
+    https://news\.ycombinator\.com  600.0
+    https?://.*news.*               3600.0
+    http://techcrunch.com/*         x0.8
+
+The last line says that the page should be crawled at 0.8 times the estimated page frequency.
